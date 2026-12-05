@@ -50,6 +50,14 @@ app.use((erro, req, res, next) => {
     })
   } 
 
+  if (erro.code === "ER_DUP_ENTRY") {
+    return res.status(409).json({
+      sucesso: false,
+      mensagem:
+        "Já existe um aluno com esse RA."
+    });
+  }
+
   console.error("Erro Interno do servidor: ", erro);
 
 
